@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cốc Cốc AI Recruit - Nền tảng tuyển dụng thông minh</title>
+  <meta name="description" content="Khám phá cơ hội nghề nghiệp và hành trình tuyển dụng thông minh ứng dụng AI tại Cốc Cốc - Trình duyệt số 1 Việt Nam.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              850: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  
+  <!-- ApexCharts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="min-h-screen flex bg-slate-950 relative overflow-x-hidden">
+  
+  <!-- AUTHENTICATION VIEW -->
+  <div id="auth-container" class="min-h-screen w-full flex items-center justify-center p-6 relative overflow-hidden bg-slate-950">
+    <!-- Glowing background decorators -->
+    <div class="glow-blob blob-green" style="opacity: 0.25;"></div>
+    <div class="glow-blob blob-emerald" style="opacity: 0.25;"></div>
+
+    <div class="w-full max-w-4xl bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row relative z-10 animate-in">
+      
+      <!-- Left column: Marketing & Cốc Cốc AI info -->
+      <div class="w-full md:w-1/2 p-8 md:p-12 bg-gradient-to-br from-emerald-950/80 to-slate-900 flex flex-col justify-between border-b md:border-b-0 md:border-r border-white/5">
+        <div>
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-xl bg-green-600 flex items-center justify-center text-white font-black text-lg shadow-md shadow-green-600/20">CC</div>
+            <h1 class="text-base font-extrabold text-white">Cốc Cốc AI Recruit</h1>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-black text-white leading-tight">Hệ sinh thái công nghệ hàng đầu Việt Nam</h2>
+          <p class="text-xs text-green-300/80 mt-4 leading-relaxed">Đăng ký tài khoản ứng viên để tham gia thử thách code, phỏng vấn video online trực tiếp và nhận đánh giá CV bằng AI của Cốc Cốc R&D Team.</p>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-white/5 space-y-4 text-xs text-slate-400">
+          <div class="flex items-center gap-2">
+            <span class="text-green-500">✓</span> <span>Phân tích CV tự động bằng AI trong 3 giây</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-green-500">✓</span> <span>Nhận đề bài & kiểm thử code Python tự động</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-green-500">✓</span> <span>Hệ thống inbox nhận Offer Letter chính thức</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: Forms -->
+      <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+        <!-- Tabs -->
+        <div class="flex border-b border-white/10 mb-6">
+          <button id="tab-signin" onclick="switchAuthTab('signin')" class="flex-1 pb-3 text-sm font-bold text-green-500 border-b-2 border-green-500 text-center transition-all">Đăng nhập</button>
+          <button id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 pb-3 text-sm font-bold text-slate-400 border-b-2 border-transparent text-center hover:text-white transition-all">Đăng ký</button>
+        </div>
+
+        <!-- Error display -->
+        <div id="auth-error" class="mb-4 px-4 py-2.5 bg-red-950/40 border border-red-500/30 rounded-xl text-xs text-red-400 hidden"></div>
+
+        <!-- 1. SIGN IN FORM -->
+        <form id="form-signin" onsubmit="handleSignIn(event)" class="space-y-4">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Gmail hoặc Số điện thoại</label>
+            <input type="text" id="signin-login" placeholder="Email@gmail.com hoặc 0987xxxxxx" class="w-full bg-slate-950/60 border border-white/10 focus:border-green-500 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none transition-colors" required>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Mật khẩu</label>
+            <input type="password" id="signin-password" placeholder="••••••••" class="w-full bg-slate-950/60 border border-white/10 focus:border-green-500 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none transition-colors" required>
+          </div>
+          <button type="submit" class="w-full py-3 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-green-600/10 mt-2">
+            Đăng Nhập
+          </button>
+          <button type="button" onclick="autoFillMinh()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-[10px] font-bold transition-all border border-white/5">
+            Dùng thử nhanh (Tài khoản Minh)
+          </button>
+        </form>
+
+        <!-- 2. SIGN UP FORM -->
+        <form id="form-signup" onsubmit="handleSignUp(event)" class="space-y-3.5 hidden">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Họ và tên</label>
+            <input type="text" id="signup-name" placeholder="Họ và tên của bạn" class="w-full bg-slate-950/60 border border-white/10 focus:border-green-500 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none transition-colors" required>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Số điện thoại</label>
+            <input type="tel" id="signup-phone" placeholder="0xxxxxxxxx" class="w-full bg-slate-950/60 border border-white/10 focus:border-green-500 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none transition-colors" required>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Gmail</label>
+            <input type="email" id="signup-email" placeholder="example@gmail.com" class="w-full bg-slate-950/60 border border-white/10 focus:border-green-500 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none transition-colors" required>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Mật khẩu</label>
+            <input type="password" id="signup-password" placeholder="Tối thiểu 6 ký tự" class="w-full bg-slate-950/60 border border-white/10 focus:border-green-500 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none transition-colors" required>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Xác nhận mật khẩu</label>
+            <input type="password" id="signup-confirm" placeholder="Nhập lại mật khẩu" class="w-full bg-slate-950/60 border border-white/10 focus:border-green-500 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none transition-colors" required>
+          </div>
+          <button type="submit" class="w-full py-3 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-green-600/10 mt-2">
+            Tạo Tài Khoản & Đăng Ký
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN APP WRAPPER -->
+  <div id="app-container" class="min-h-screen flex flex-col md:flex-row bg-[#f8fafc] text-slate-800 relative w-full hidden">
+    <!-- Glowing blobs for premium feel inside app -->
+    <div class="glow-blob blob-green"></div>
+    <div class="glow-blob blob-emerald"></div>
+
+    <!-- Mobile Top Bar Header -->
+    <header class="md:hidden w-full bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between sticky top-0 z-[60]">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-green-600 flex items-center justify-center text-white font-bold text-sm">CC</div>
+        <div>
+          <h1 class="text-sm font-extrabold text-slate-900 leading-none">Cốc Cốc AI Recruit</h1>
+          <p class="text-[10px] text-gray-500">Recruitment Hub</p>
+        </div>
+      </div>
+      <button onclick="toggleMobileSidebar()" class="p-2 hover:bg-slate-50 rounded-lg text-slate-600">
+        <i data-lucide="menu" style="width:20px;height:20px"></i>
+      </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar-nav" class="w-64 bg-white border-r border-slate-100 flex flex-col fixed inset-y-0 left-0 z-[70] transform -translate-x-full md:translate-x-0 transition-transform duration-300 md:relative h-full">
+      <div class="p-6 border-b border-slate-50 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-green-600 flex items-center justify-center text-white font-black text-lg shadow-md shadow-green-600/20">CC</div>
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900 leading-none">Cốc Cốc AI</h2>
+            <p class="text-[11px] text-green-600 font-bold uppercase tracking-wider mt-1">Recruit Portal</p>
+          </div>
+        </div>
+        <button onclick="toggleMobileSidebar()" class="md:hidden p-1.5 hover:bg-slate-50 rounded-lg text-slate-400">
+          <i data-lucide="x" style="width:18px;height:18px"></i>
+        </button>
+      </div>
+      
+      <!-- User summary widget in sidebar -->
+      <div class="px-6 py-4 border-b border-slate-50 bg-slate-50/50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold text-sm" id="sidebar-avatar-char">M</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-slate-900 truncate" id="sidebar-fullname">Hồ Đức Minh</p>
+            <p class="text-[10px] text-slate-400 truncate" id="sidebar-candidate-role">Ứng viên AI Engineer</p>
+          </div>
+          <span id="candidate-points-badge" class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-black rounded-full">240 pts</span>
+        </div>
+      </div>
+
+      <!-- Navigation links -->
+      <nav class="flex-1 p-4 space-y-1" role="navigation" aria-label="Menu tuyển dụng">
+        <button class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600" data-view="home">
+          <i data-lucide="home" style="width:18px;height:18px"></i> Trang chủ
+        </button>
+        <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600" data-view="dashboard">
+          <i data-lucide="layout-dashboard" style="width:18px;height:18px"></i> Dashboard
+        </button>
+        <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600" data-view="cv-screening">
+          <i data-lucide="file-check" style="width:18px;height:18px"></i> CV Screening
+        </button>
+        <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600" data-view="chatbot">
+          <i data-lucide="message-square" style="width:18px;height:18px"></i> Trợ lý AI
+        </button>
+        <button class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600" data-view="inbox">
+          <span class="flex items-center gap-3">
+            <i data-lucide="mail" style="width:18px;height:18px"></i> Hộp thư
+          </span>
+          <span id="inbox-unread-badge" class="badge-unread" style="display: none;">0</span>
+        </button>
+        <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600" data-view="analytics">
+          <i data-lucide="line-chart" style="width:18px;height:18px"></i> HR Analytics
+        </button>
+        <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600" data-view="branding">
+          <i data-lucide="heart" style="width:18px;height:18px"></i> Life @ Cốc Cốc
+        </button>
+        <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600" data-view="gamification">
+          <i data-lucide="trophy" style="width:18px;height:18px"></i> Gamification
+        </button>
+      </nav>
+
+      <!-- Logout button -->
+      <div class="px-6 pb-2 pt-2 bg-white">
+        <button onclick="handleLogOut()" class="w-full py-2.5 bg-slate-50 hover:bg-red-50 text-slate-600 hover:text-red-600 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all border border-slate-100">
+          <i data-lucide="log-out" style="width:14px;height:14px"></i> Đăng xuất
+        </button>
+      </div>
+
+      <!-- Footer info -->
+      <div class="p-6 border-t border-slate-50 text-[10px] text-gray-400">
+        <p>© 2026 Cốc Cốc AI Corp.</p>
+        <p class="mt-1">Nền tảng chạy thử nghiệm nội bộ</p>
+      </div>
+    </aside>
+
+  <!-- Main View Panel -->
+  <main class="flex-1 p-6 md:p-8 overflow-y-auto z-10 w-full">
+    
+    <!-- 1. HOME VIEW -->
+    <section class="view active" id="view-home">
+      <!-- Premium Hero Section -->
+      <div class="relative overflow-hidden rounded-3xl bg-slate-900 text-white min-h-[380px] flex items-center mb-8 shadow-xl shadow-slate-950/10">
+        <div class="absolute inset-0 bg-cover bg-center opacity-25" style="background-image: url('https://images.pexels.com/photos/2789303/pexels-photo-2789303.jpeg?auto=compress&cs=tinysrgb&w=1280')"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-950 via-slate-900/90 to-transparent"></div>
+        
+        <div class="relative z-10 p-8 md:p-14 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-green-500/20 border border-green-500/30 text-green-400 text-xs font-semibold rounded-full mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping"></span> Cốc Cốc AI Ecosystem 2026
+          </span>
+          <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">Hành Trình Sự Nghiệp Khởi Nguồn Tại Đây</h2>
+          <p class="text-sm md:text-base text-green-100/80 mt-4 leading-relaxed">Nền tảng tuyển dụng thông minh ứng dụng AI hàng đầu. Giúp đánh giá năng lực, tối ưu kỹ năng và kết nối bạn trực tiếp với các vị trí AI, Engineering đỉnh cao tại Cốc Cốc.</p>
+          
+          <!-- Job quick search bar -->
+          <div class="mt-8 flex flex-col sm:flex-row gap-2 bg-white/10 backdrop-blur-md p-1.5 rounded-2xl border border-white/10 max-w-lg">
+            <div class="flex items-center gap-2 px-3 py-2 flex-1">
+              <i data-lucide="search" class="text-green-400" style="width:18px;height:18px"></i>
+              <input type="text" placeholder="Tìm kiếm việc làm AI, Data, Web..." class="bg-transparent text-white text-sm focus:outline-none placeholder-white/50 w-full">
+            </div>
+            <button class="px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-semibold transition-all shadow-md shadow-green-600/10">Tìm Kiếm</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Company Values -->
+      <div class="mb-10">
+        <h3 class="text-lg font-bold text-gray-900 mb-5">Giá trị cốt lõi tại Cốc Cốc</h3>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div class="bg-white border border-slate-100 p-5 rounded-2xl text-center shadow-xs hover:border-green-200 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mx-auto mb-3 text-lg">🧑‍💻</div>
+            <h4 class="text-sm font-bold text-gray-800">User First</h4>
+            <p class="text-[10px] text-gray-400 mt-1">Người dùng lên hàng đầu</p>
+          </div>
+          <div class="bg-white border border-slate-100 p-5 rounded-2xl text-center shadow-xs hover:border-green-200 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mx-auto mb-3 text-lg">🚀</div>
+            <h4 class="text-sm font-bold text-gray-800">Innovation</h4>
+            <p class="text-[10px] text-gray-400 mt-1">Sáng tạo không ngừng</p>
+          </div>
+          <div class="bg-white border border-slate-100 p-5 rounded-2xl text-center shadow-xs hover:border-green-200 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mx-auto mb-3 text-lg">🌍</div>
+            <h4 class="text-sm font-bold text-gray-800">Impact</h4>
+            <p class="text-[10px] text-gray-400 mt-1">Tạo dựng giá trị lớn</p>
+          </div>
+          <div class="bg-white border border-slate-100 p-5 rounded-2xl text-center shadow-xs hover:border-green-200 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mx-auto mb-3 text-lg">🤝</div>
+            <h4 class="text-sm font-bold text-gray-800">Team Spirit</h4>
+            <p class="text-[10px] text-gray-400 mt-1">Gắn kết như một nhà</p>
+          </div>
+          <div class="bg-white border border-slate-100 p-5 rounded-2xl text-center shadow-xs hover:border-green-200 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mx-auto mb-3 text-lg">✨</div>
+            <h4 class="text-sm font-bold text-gray-800">Be More</h4>
+            <p class="text-[10px] text-gray-400 mt-1">Bứt phá mọi giới hạn</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Platform Statistics -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <div class="bg-gradient-to-br from-green-50/50 to-emerald-50 border border-green-100/50 rounded-2xl p-5 shadow-xs">
+          <p class="text-xs text-gray-500 font-semibold">Quy mô nhân viên</p>
+          <p class="text-2xl font-black text-green-700 mt-1">500+</p>
+          <span class="text-[9px] text-green-600 font-bold bg-green-100/50 px-2 py-0.5 rounded-full mt-2 inline-block">Hà Nội & HCM</span>
+        </div>
+        <div class="bg-gradient-to-br from-green-50/50 to-emerald-50 border border-green-100/50 rounded-2xl p-5 shadow-xs">
+          <p class="text-xs text-gray-500 font-semibold">Tỷ lệ hài lòng nhân viên</p>
+          <p class="text-2xl font-black text-green-700 mt-1">95%</p>
+          <span class="text-[9px] text-green-600 font-bold bg-green-100/50 px-2 py-0.5 rounded-full mt-2 inline-block">Khảo sát nội bộ 2025</span>
+        </div>
+        <div class="bg-gradient-to-br from-green-50/50 to-emerald-50 border border-green-100/50 rounded-2xl p-5 shadow-xs">
+          <p class="text-xs text-gray-500 font-semibold">Thời gian phản hồi</p>
+          <p class="text-2xl font-black text-green-700 mt-1">3 ngày</p>
+          <span class="text-[9px] text-green-600 font-bold bg-green-100/50 px-2 py-0.5 rounded-full mt-2 inline-block">Nhanh gấp 3 thị trường</span>
+        </div>
+        <div class="bg-gradient-to-br from-green-50/50 to-emerald-50 border border-green-100/50 rounded-2xl p-5 shadow-xs">
+          <p class="text-xs text-gray-500 font-semibold">Người dùng hoạt động</p>
+          <p class="text-2xl font-black text-green-700 mt-1">28M+</p>
+          <span class="text-[9px] text-green-600 font-bold bg-green-100/50 px-2 py-0.5 rounded-full mt-2 inline-block">Chiếm lĩnh thị phần Việt</span>
+        </div>
+      </div>
+
+      <!-- Job Board Openings -->
+      <div class="mb-10">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h3 class="text-xl font-bold text-gray-900">Vị trí tuyển dụng HOT</h3>
+            <p class="text-xs text-gray-500 mt-1">Các vị trí nghiên cứu & phát triển sản phẩm công nghệ đang mở tại Cốc Cốc</p>
+          </div>
+          <button onclick="renderJobBoard()" class="text-xs font-bold text-green-600 hover:text-green-700 flex items-center gap-1">
+            <i data-lucide="refresh-cw" style="width:14px;height:14px"></i> Làm mới danh sách
+          </button>
+        </div>
+
+        <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Dynamic JS Injection -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CANDIDATE DASHBOARD -->
+    <section class="view" id="view-dashboard">
+      <div class="mb-8">
+        <h2 class="text-2xl font-extrabold text-slate-900">Dashboard Tuyển Dụng Cá Nhân</h2>
+        <p class="text-sm text-gray-500 mt-1">Chào Minh! Cập nhật và tham gia trực tiếp các vòng thi tuyển của bạn.</p>
+      </div>
+
+      <!-- Recruitment Dashboard Container (visible when NOT a rookie) -->
+      <div id="recruitment-dashboard-container">
+        <!-- Offer Acceptance Panel (shown when progress is 5 and NOT accepted yet) -->
+        <div id="offer-acceptance-panel" class="hidden mb-8 bg-gradient-to-r from-slate-900 to-emerald-950 border border-green-500/30 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden">
+          <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('https://images.pexels.com/photos/3184328/pexels-photo-3184328.jpeg?auto=compress&cs=tinysrgb&w=800')"></div>
+          <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-green-500/20 text-green-400 text-[10px] font-bold rounded-md uppercase tracking-wider mb-2 border border-green-500/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping"></span> Đề xuất chính thức (Offer Proposal)
+              </span>
+              <h3 class="text-base md:text-lg font-bold text-white">Chào mừng bạn gia nhập Cốc Cốc R&D Team!</h3>
+              <p class="text-xs text-green-200/80 mt-1 leading-relaxed">Bộ phận nhân sự rất vinh dự gửi đến bạn Thư mời nhận việc chính thức cho vị trí <strong>AI Engineer (Recommendation System)</strong>.<br>Vui lòng click nhận việc dưới đây để tự động nâng cấp sang chế độ <strong>Tân binh</strong> và chuẩn bị thủ tục Onboarding.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 flex-shrink-0">
+              <button onclick="handleAcceptOffer()" class="px-5 py-3 bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs rounded-xl transition-all shadow-md shadow-green-600/10 flex items-center gap-1.5">
+                <i data-lucide="check-circle" style="width:14px;height:14px"></i> Chấp nhận nhận việc (Accept)
+              </button>
+              <button onclick="handleRejectOffer()" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl transition-all border border-white/5">
+                Từ chối
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recruitment Progress Stage Line -->
+        <div class="bg-white border border-slate-100 rounded-3xl p-6 mb-8 shadow-xs">
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Tiến trình tuyển dụng (AI Engineer)</h3>
+              <p class="text-xs text-gray-500 mt-0.5">Trạng thái: <span class="font-bold text-green-600" id="dash-status-text">Đang chờ kết quả vòng 2</span></p>
+            </div>
+            <span class="text-sm font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full" id="dash-progress-text">3/5</span>
+          </div>
+
+          <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden mb-4 relative">
+            <div class="progress-fill h-full bg-gradient-to-r from-green-500 to-emerald-500 rounded-full" style="width: 60%"></div>
+          </div>
+
+          <div class="grid grid-cols-5 text-center text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+            <div>Nộp hồ sơ</div>
+            <div>Sàng lọc CV</div>
+            <div class="text-green-600">Phòng vấn 1</div>
+            <div>Phỏng vấn 2</div>
+            <div>Offer</div>
+          </div>
+        </div>
+
+        <!-- Grid: Next events & coding/interview actions -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          <!-- Left columns: Action Tasks -->
+          <div class="lg:col-span-2 space-y-8">
+            
+            <!-- Interactive Coding Test Workspace -->
+            <div class="bg-slate-950 text-white rounded-3xl p-6 border border-slate-800 shadow-xl">
+              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4 pb-4 border-b border-white/5">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded">Vòng 1: Coding Challenge</span>
+                  <h3 class="text-base font-bold mt-1 text-white">Trình biên dịch thuật toán (Python)</h3>
+                </div>
+                <button id="run-code-btn" class="px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-semibold shadow-md shadow-green-600/15 flex items-center gap-1.5 transition-all">
+                  <i data-lucide="play" style="width:14px;height:14px"></i> Chạy Test Cases
+                </button>
+              </div>
+              
+              <p class="text-xs text-slate-400 mb-4 leading-relaxed">Đề bài: Hoàn thành cấu trúc hàm tìm kiếm nhị phân `binary_search(arr, x)` trả về chỉ số của `x` trong mảng `arr` đã sắp xếp. Trả về `-1` nếu không tồn tại.</p>
+
+              <!-- Code Editor simulation container -->
+              <div class="rounded-xl overflow-hidden border border-white/10 mb-4 flex">
+                <div class="code-line-numbers p-3 code-editor text-xs leading-relaxed border-r border-white/5 pr-4 select-none">
+                  1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18
+                </div>
+                <textarea id="code-editor-textarea" class="flex-1 p-3 code-editor text-xs focus:outline-none resize-none leading-relaxed min-h-[220px] bg-[#1e1e1e] text-[#d4d4d4]" spellcheck="false"></textarea>
+              </div>
+
+              <!-- Terminal output simulation -->
+              <div class="bg-black/60 rounded-xl p-4 border border-white/5">
+                <p class="text-[10px] uppercase font-bold text-slate-500 mb-2">Terminal Output</p>
+                <pre id="terminal-output" class="text-xs font-mono text-slate-300 leading-relaxed max-h-[120px] overflow-y-auto">Chờ thực thi chương trình...</pre>
+              </div>
+            </div>
+
+            <!-- Video Interview call portal mockup -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-green-600 bg-green-50 px-2.5 py-1 rounded">Vòng 2: Phỏng vấn kỹ thuật</span>
+                  <h3 class="text-base font-bold text-slate-800 mt-1.5">Phỏng vấn trực tuyến với Hội đồng R&D</h3>
+                  <p class="text-xs text-gray-500 mt-0.5">Thời lượng: 45 phút | Hình thức: Live Video call</p>
+                </div>
+                <button id="join-interview-btn" class="px-5 py-3 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold shadow-lg shadow-green-600/10 flex items-center gap-1.5 transition-all">
+                  <i data-lucide="video" style="width:16px;height:16px"></i> Tham gia Phỏng Vấn
+                </button>
+              </div>
+              
+              <div class="border border-slate-100 rounded-2xl p-4 bg-slate-50 flex items-start gap-3">
+                <div class="p-2.5 bg-green-100 text-green-600 rounded-xl">
+                  <i data-lucide="info" style="width:20px;height:20px"></i>
+                </div>
+                <div class="text-xs text-gray-600 leading-relaxed">
+                  <p class="font-bold text-slate-800">Mẹo từ Cốc Cốc HR:</p>
+                  <p class="mt-1">Hãy chuẩn bị kết nối internet ổn định, bật camera và mic. Trong phòng phỏng vấn mô phỏng, bạn sẽ trả lời các câu hỏi tình huống từ HR Lead để mở khóa điểm số và Offer đặc biệt.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right column: Schedule & AI suggestions -->
+          <div class="space-y-8">
+            
+            <!-- Next schedules -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+              <h3 class="text-sm font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <i data-lucide="calendar" class="text-green-600" style="width:18px;height:18px"></i> Lịch thi tuyển sắp tới
+              </h3>
+              <div class="space-y-3.5">
+                <div class="flex gap-3.5 p-3.5 bg-green-50/50 rounded-2xl border border-green-100/50">
+                  <div class="w-10 h-10 bg-green-100 text-green-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="users" style="width:18px;height:18px"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-slate-800">Phỏng vấn Kỹ thuật - Vòng 2</h4>
+                    <p class="text-[10px] text-gray-500 mt-1">Thứ Năm, ngày 29/05/2026</p>
+                    <p class="text-[10px] text-green-600 font-semibold mt-0.5">Giờ: 10:00 AM - 10:45 AM</p>
+                  </div>
+                </div>
+                
+                <div class="flex gap-3.5 p-3.5 bg-slate-50/50 rounded-2xl border border-slate-100">
+                  <div class="w-10 h-10 bg-slate-100 text-gray-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="file-code" style="width:18px;height:18px"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-slate-800">Nộp bài test Coding trực tuyến</h4>
+                    <p class="text-[10px] text-gray-500 mt-1">Hạn chót: 30/05/2026</p>
+                    <p class="text-[10px] text-red-500 font-semibold mt-0.5">Thời gian còn lại: 2 ngày</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Assistant Tips -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+              <h3 class="text-sm font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <i data-lucide="cpu" class="text-green-600" style="width:18px;height:18px"></i> Gợi ý từ Cốc Cốc AI Assistant
+              </h3>
+              <div class="space-y-3">
+                <div class="flex gap-3 p-3 bg-emerald-50/40 rounded-xl border border-emerald-100/30">
+                  <span class="text-base flex-shrink-0">💡</span>
+                  <p class="text-xs text-slate-700 leading-relaxed">Ôn lại kiến thức về tối ưu hóa độ trễ (latency) của Recommendation Systems cho vòng phỏng vấn chuyên sâu sắp tới.</p>
+                </div>
+                <div class="flex gap-3 p-3 bg-emerald-50/40 rounded-xl border border-emerald-100/30">
+                  <span class="text-base flex-shrink-0">📚</span>
+                  <p class="text-xs text-slate-700 leading-relaxed">Tìm hiểu sản phẩm trình duyệt Cốc Cốc và cách hoạt động của tính năng tìm kiếm thông minh AI Search để tự tin trả lời hội đồng.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Points Display widget -->
+            <div class="bg-gradient-to-br from-green-600 to-emerald-700 text-white rounded-3xl p-6 shadow-lg shadow-green-600/10 text-center">
+              <p class="text-xs text-green-100 font-bold uppercase tracking-wider">Điểm tích lũy ứng tuyển</p>
+              <p class="text-4xl font-black mt-2" id="dash-points-display">240 Điểm</p>
+              <p class="text-[10px] text-green-200/70 mt-2 leading-relaxed">Tích lũy điểm bằng cách nộp CV xịn, hoàn thành bài test code xuất sắc và trả lời phỏng vấn.</p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Rookie Onboarding Dashboard Container (visible when IS a rookie) -->
+      <div id="rookie-dashboard-container" class="hidden space-y-8 animate-in">
+        <div class="bg-gradient-to-br from-green-950 to-slate-900 border border-green-500/30 text-white rounded-3xl p-8 shadow-xl relative overflow-hidden">
+          <div class="absolute right-0 top-0 w-64 h-64 bg-green-500/10 rounded-full blur-2xl -mr-16 -mt-16 text-emerald-450"></div>
+          <div class="relative z-10">
+            <span class="px-2.5 py-1 bg-green-500/20 text-green-400 border border-green-500/30 text-[10px] font-bold rounded-md uppercase tracking-wider mb-2 inline-block">Cổng thông tin Tân binh</span>
+            <h3 class="text-2xl font-black mt-2 text-white">Chào mừng Tân binh <span class="text-green-400 font-extrabold" id="rookie-welcome-name">Hồ Đức Minh</span> gia nhập Cốc Cốc! 🎉</h3>
+            <p class="text-xs text-slate-350 mt-2 leading-relaxed max-w-xl">Bạn đã chấp nhận lời mời làm việc và chính thức bước vào quá trình onboarding. Hãy hoàn thành checklist chuẩn bị bên dưới và kết nối với Buddy để có sự chuẩn bị tốt nhất cho ngày đầu tiên đi làm.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          <!-- Onboarding Checklist & Quiz -->
+          <div class="lg:col-span-2 space-y-8">
+            
+            <!-- Tasks list card -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+              <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-50">
+                <div>
+                  <h3 class="font-bold text-slate-850 text-sm">Checklist hội nhập của bạn</h3>
+                  <p class="text-xs text-gray-400 mt-0.5">Vui lòng đọc các tài liệu hướng dẫn và tích chọn hoàn thành</p>
+                </div>
+                <span id="onboarding-progress-badge" class="px-2.5 py-1 bg-green-50 text-green-700 text-xs font-bold rounded-full">0% Hoàn thành</span>
+              </div>
+
+              <!-- Progress bar -->
+              <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-6">
+                <div id="onboarding-progress-bar" class="h-full bg-green-600 transition-all duration-300" style="width: 0%"></div>
+              </div>
+
+              <!-- Checkbox labels -->
+              <div class="space-y-3.5" id="onboarding-task-list">
+                <label class="flex items-start gap-3.5 p-3.5 bg-slate-50/50 hover:bg-slate-50 border border-slate-100 rounded-2xl cursor-pointer transition-all">
+                  <input type="checkbox" class="onboarding-task-checkbox mt-1 rounded text-green-600 focus:ring-green-400 border-slate-300 w-4 h-4" onchange="updateOnboardingProgress(this)" data-task-idx="0">
+                  <div class="text-xs">
+                    <p class="font-bold text-slate-800">1. Tải về & Đọc Cốc Cốc Employee Handbook 2026</p>
+                    <p class="text-gray-500 mt-1">Nắm vững giá trị cốt lõi, sơ đồ tổ chức, giờ giấc làm việc Hybrid và các đặc quyền đãi ngộ nội bộ.</p>
+                    <a href="#" onclick="alert('Đã tải xuống Cốc Cốc Handbook 2026 (Simulated).pdf')" class="text-green-600 font-bold inline-flex items-center gap-1 mt-1.5 hover:underline"><i data-lucide="download" style="width:12px;height:12px"></i> Tải tài liệu</a>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3.5 p-3.5 bg-slate-50/50 hover:bg-slate-50 border border-slate-100 rounded-2xl cursor-pointer transition-all">
+                  <input type="checkbox" class="onboarding-task-checkbox mt-1 rounded text-green-600 focus:ring-green-400 border-slate-300 w-4 h-4" onchange="updateOnboardingProgress(this)" data-task-idx="1">
+                  <div class="text-xs">
+                    <p class="font-bold text-slate-800">2. Hoàn thành Form thông tin nhân sự hội nhập</p>
+                    <p class="text-gray-500 mt-1">Cung cấp thêm số tài khoản ngân hàng nhận lương, thông tin liên hệ khẩn cấp và kích cỡ áo thun đồng phục.</p>
+                    <button onclick="openHRDataForm()" class="text-green-600 font-bold inline-flex items-center gap-1 mt-1.5 hover:underline"><i data-lucide="edit" style="width:12px;height:12px"></i> Điền thông tin ngay</button>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3.5 p-3.5 bg-slate-50/50 hover:bg-slate-50 border border-slate-100 rounded-2xl cursor-pointer transition-all">
+                  <input type="checkbox" class="onboarding-task-checkbox mt-1 rounded text-green-600 focus:ring-green-400 border-slate-300 w-4 h-4" onchange="updateOnboardingProgress(this)" data-task-idx="2">
+                  <div class="text-xs">
+                    <p class="font-bold text-slate-800">3. Xem roadmap chuyên môn AI Engineer 30-60-90 Day</p>
+                    <p class="text-gray-500 mt-1">Lộ trình mục tiêu công việc trong 3 tháng đầu giúp bạn bắt nhịp nhanh với các dự án R&D.</p>
+                    <a href="#" onclick="alert('Đang hiển thị AI Roadmap (Simulated).pdf')" class="text-green-600 font-bold inline-flex items-center gap-1 mt-1.5 hover:underline"><i data-lucide="eye" style="width:12px;height:12px"></i> Xem Roadmap chi tiết</a>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3.5 p-3.5 bg-slate-50/50 hover:bg-slate-50 border border-slate-100 rounded-2xl cursor-pointer transition-all">
+                  <input type="checkbox" class="onboarding-task-checkbox mt-1 rounded text-green-600 focus:ring-green-400 border-slate-300 w-4 h-4" onchange="updateOnboardingProgress(this)" data-task-idx="3">
+                  <div class="text-xs">
+                    <p class="font-bold text-slate-800">4. Đọc cam kết Quy định Bảo mật thông tin & Hybrid Work</p>
+                    <p class="text-gray-500 mt-1">Ký cam kết bảo mật mã nguồn công cụ tìm kiếm và nội quy làm việc linh hoạt hybrid của Cốc Cốc.</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Quiz Văn hóa tân binh -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4 pb-4 border-b border-slate-50">
+                <div>
+                  <h3 class="font-bold text-slate-850 text-sm">Quiz Trắc nghiệm văn hóa Cốc Cốc</h3>
+                  <p class="text-xs text-gray-400 mt-0.5">Một vài câu hỏi trắc nghiệm nhanh giúp bạn dễ dàng hòa nhập vào môi trường.</p>
+                </div>
+                <div id="rookie-quiz-status-badge">
+                  <span class="px-2.5 py-1 bg-amber-50 text-amber-700 text-[10px] font-bold rounded-full border border-amber-200">Chưa hoàn thành</span>
+                </div>
+              </div>
+              
+              <div class="border border-slate-100 rounded-2xl p-4 bg-slate-50 flex items-start gap-4">
+                <span class="text-2xl">🎓</span>
+                <div class="flex-1">
+                  <h4 class="text-xs font-bold text-slate-800">Hiểu thêm về Cốc Cốc-ers!</h4>
+                  <p class="text-xs text-gray-500 mt-1">Hoàn thành bài trắc nghiệm nhanh 3 câu hỏi để tìm hiểu về cách làm việc linh hoạt, khu vực pantry giải trí, và các hoạt động ăn chơi teambuilding. Hoàn thành sẽ tích lũy +100 điểm.</p>
+                  <button id="start-rookie-quiz-btn" onclick="startRookieCultureQuiz()" class="mt-4 px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl transition-all shadow-sm">Bắt đầu làm Quiz văn hóa</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Connected Buddy Column -->
+          <div class="space-y-8">
+            
+            <!-- Buddy Profile card -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs relative overflow-hidden">
+              <div class="flex items-center gap-4 mb-4 pb-4 border-b border-slate-50">
+                <div class="w-12 h-12 bg-green-100 text-green-700 font-extrabold rounded-2xl flex items-center justify-center text-lg flex-shrink-0">TA</div>
+                <div>
+                  <span class="px-2 py-0.5 bg-green-50 text-green-700 text-[9px] font-bold rounded uppercase">Buddy của bạn</span>
+                  <h4 class="text-sm font-bold text-slate-800 mt-1">Anh Trần Tuấn Anh</h4>
+                  <p class="text-[10px] text-gray-500">Tech Lead / AI Architect</p>
+                </div>
+              </div>
+              <p class="text-xs text-gray-650 leading-relaxed mb-4">"Chào em nhé! Rất vui được đồng hành cùng em với vai trò Buddy hướng dẫn. Anh sẽ hỗ trợ em từ việc nhận máy móc, làm thẻ cho đến ăn trưa ở đâu ngon quanh văn phòng!"</p>
+              
+              <div class="flex flex-col gap-1.5 text-xs text-slate-500">
+                <span class="flex items-center gap-1.5"><i data-lucide="mail" style="width:12px;height:12px"></i> tuanh.tran@coccoc.com</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="phone" style="width:12px;height:12px"></i> 098.224.xxxx (Zalo/Telegram)</span>
+              </div>
+            </div>
+
+            <!-- Quick Chat box -->
+            <div class="bg-white border border-slate-100 rounded-3xl shadow-sm overflow-hidden flex flex-col min-h-[380px]">
+              <div class="px-4 py-3 bg-slate-50/50 border-b border-slate-100 flex items-center gap-2">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-ping"></span>
+                <span class="text-xs font-bold text-slate-700">Chat nhanh với Buddy Tuấn Anh</span>
+              </div>
+              
+              <div id="buddy-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs max-h-[220px]">
+                <div class="chat-bubble-bot p-3 max-w-[85%]">
+                  <p>Chào em! Chúc mừng em đã accept offer. Mọi thứ cho ngày onboarding đã chuẩn bị sẵn sàng rồi, em cứ thong thả hoàn thiện checklist nhé. Có gì cần hỏi anh không?</p>
+                </div>
+              </div>
+              
+              <!-- Chat suggestions chips -->
+              <div class="px-3 py-2 border-t border-slate-50 bg-slate-50/30 flex flex-wrap gap-1.5">
+                <button onclick="sendQuickBuddyQuestion('Ngày đầu tiên em cần mang theo những gì ạ?')" class="px-2 py-1 bg-white border border-slate-150 hover:border-green-400 rounded-full text-[10px] text-slate-650 transition-colors">Cần mang gì ạ?</button>
+                <button onclick="sendQuickBuddyQuestion('Mọi người thường ăn trưa ở đâu thế anh?')" class="px-2 py-1 bg-white border border-slate-150 hover:border-green-400 rounded-full text-[10px] text-slate-650 transition-colors">Ăn trưa ở đâu ngon?</button>
+                <button onclick="sendQuickBuddyQuestion('Trang phục làm việc ở văn phòng thế nào anh?')" class="px-2 py-1 bg-white border border-slate-150 hover:border-green-400 rounded-full text-[10px] text-slate-650 transition-colors">Trang phục thế nào?</button>
+              </div>
+
+              <!-- Input form -->
+              <form id="buddy-chat-form" onsubmit="handleBuddyChatSubmit(event)" class="p-3 border-t border-slate-100 flex gap-2 bg-white">
+                <input type="text" id="buddy-chat-input" placeholder="Nhắn cho Buddy Tuấn Anh..." class="flex-1 px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-green-400 text-xs" autocomplete="off">
+                <button type="submit" class="px-3 py-2 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-colors flex items-center justify-center">
+                  <i data-lucide="send" style="width:14px;height:14px"></i>
+                </button>
+              </form>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CV SCREENING VIEW -->
+    <section class="view" id="view-cv-screening">
+      <div class="mb-8">
+        <h2 class="text-2xl font-extrabold text-slate-900">AI CV Screening & Parser</h2>
+        <p class="text-sm text-gray-500 mt-1">Trí tuệ nhân tạo tự động phân tích kỹ năng, chấm điểm và đối sánh hồ sơ với vị trí AI Engineer.</p>
+      </div>
+
+      <!-- CV File Uploader Component -->
+      <div class="mb-8" id="cv-dropzone-wrapper">
+        <div id="cv-dropzone" class="border-2 border-dashed border-gray-300 rounded-3xl p-8 text-center cursor-pointer hover:bg-green-50/20 hover:border-green-400 transition-all bg-white shadow-xs">
+          <input type="file" id="cv-file-input" class="hidden" accept=".pdf,.doc,.docx">
+          <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-green-600">
+            <i data-lucide="upload-cloud" style="width:24px;height:24px"></i>
+          </div>
+          <h3 class="text-base font-bold text-gray-800 mb-1">Tải CV của bạn lên đây</h3>
+          <p class="text-xs text-gray-500 max-w-xs mx-auto mb-4">Hệ thống AI sẽ phân tích và xếp hạng độ tương thích kỹ năng với vị trí tuyển dụng ngay lập tức.</p>
+          <button class="px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-semibold shadow-md transition-all">
+            Chọn File
+          </button>
+        </div>
+      </div>
+
+      <!-- Analysis Results Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left: Requirements fit & score breakdown -->
+        <div class="lg:col-span-2 space-y-8">
+          
+          <!-- Detailed breakdown and matching status -->
+          <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-50">
+              <h3 class="font-bold text-slate-800 text-base">Đánh giá chung của AI</h3>
+              <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">✓ Vượt qua vòng loại</span>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
+              <div class="bg-slate-50 rounded-2xl p-4 text-center">
+                <p class="text-xs text-gray-400">Độ tương thích</p>
+                <p class="text-2xl font-black text-green-600 mt-1">8.5/10</p>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-4 text-center">
+                <p class="text-xs text-gray-400">Kinh nghiệm chính</p>
+                <p class="text-2xl font-black text-green-600 mt-1">3.5 năm</p>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-4 text-center">
+                <p class="text-xs text-gray-400">Kỹ năng cốt lõi</p>
+                <p class="text-2xl font-black text-green-600 mt-1">Python, RecSys</p>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed mb-4 bg-green-50/50 p-4 rounded-xl border border-green-100/30">
+              <span class="font-bold text-green-800">Nhận xét của AI:</span> Ứng viên có kỹ năng thuật toán Python vững chắc, thành thạo xây dựng các pipeline xử lý dữ liệu và mô hình Machine Learning. Kinh nghiệm thực tế trong các hệ thống RecSys phù hợp rất cao với mục tiêu phát triển tính năng Recommendation thẻ tin của trình duyệt Cốc Cốc.
+            </p>
+          </div>
+
+          <!-- Matching check checklist -->
+          <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+            <h3 class="font-bold text-slate-800 text-base mb-4">Mức độ đáp ứng yêu cầu công việc</h3>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold">✓</span>
+                  <span class="font-medium text-slate-700">Yêu cầu 3+ năm kinh nghiệm</span>
+                </div>
+                <span class="font-bold text-green-600">Đạt (3.5 năm)</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold">✓</span>
+                  <span class="font-medium text-slate-700">Thành thạo Python & Machine Learning</span>
+                </div>
+                <span class="font-bold text-green-600">Đạt (Khớp 95%)</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold">✓</span>
+                  <span class="font-medium text-slate-700">SQL & Xử lý Big Data</span>
+                </div>
+                <span class="font-bold text-green-600">Đạt (Khớp 90%)</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center font-bold">~</span>
+                  <span class="font-medium text-slate-700">Kinh nghiệm phát triển RecSys lớn</span>
+                </div>
+                <span class="font-bold text-yellow-600">Khớp một phần</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center font-bold">✗</span>
+                  <span class="font-medium text-slate-400">Chứng chỉ đám mây (AWS/GCP Cloud Cert)</span>
+                </div>
+                <span class="font-bold text-slate-400">Không tìm thấy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- HR Recommendations and improvements -->
+          <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+            <h3 class="font-bold text-slate-800 text-base mb-4">Đề xuất cải thiện từ AI</h3>
+            <div class="space-y-3">
+              <div class="flex gap-3 p-4 bg-green-50/50 rounded-2xl border border-green-100/50">
+                <i data-lucide="thumbs-up" class="text-green-600 mt-0.5" style="width:18px;height:18px"></i>
+                <div>
+                  <h4 class="text-xs font-bold text-green-900">Điểm mạnh nổi bật</h4>
+                  <p class="text-[11px] text-green-700 mt-1">Kỹ năng lập trình thuật toán Python của bạn hoàn toàn đáp ứng tốt. Bạn nên tập trung giới thiệu các sản phẩm/mô hình ML thực tế đã từng chạy production trong các buổi phỏng vấn sau.</p>
+                </div>
+              </div>
+              <div class="flex gap-3 p-4 bg-amber-50/50 rounded-2xl border border-amber-100/50">
+                <i data-lucide="alert-circle" class="text-amber-600 mt-0.5" style="width:18px;height:18px"></i>
+                <div>
+                  <h4 class="text-xs font-bold text-amber-900">Cơ hội phát triển thêm</h4>
+                  <p class="text-[11px] text-amber-700 mt-1">Bạn đang thiếu kinh nghiệm vận hành hạ tầng đám mây đám mây Cloud (như AWS, GCP). Hãy tự trang bị kiến thức hoặc lấy chứng chỉ Cloud cơ bản để làm tăng lợi thế hồ sơ của mình.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Radar Chart of skills -->
+        <div class="space-y-8">
+          <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+            <h3 class="font-bold text-slate-800 text-base mb-4">Biểu đồ đối sánh năng lực AI</h3>
+            <p class="text-xs text-gray-400 mb-6">Biểu đồ so sánh trực tiếp điểm số kỹ năng của bạn (màu xanh) với yêu cầu tiêu chuẩn vị trí AI Engineer tại Cốc Cốc (màu xám).</p>
+            
+            <div id="cv-radar-chart-container" class="w-full flex justify-center">
+              <!-- ApexCharts will mount here -->
+              <p class="text-xs text-gray-400 italic py-12">Chưa có dữ liệu. Vui lòng kéo thả hoặc chọn tải tệp CV lên trước.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. AI ASSISTANT CHATBOT -->
+    <section class="view" id="view-chatbot">
+      <div class="mb-6">
+        <h2 class="text-2xl font-extrabold text-slate-900">Trợ Lý Tuyển Dụng Cốc Cốc AI</h2>
+        <p class="text-sm text-gray-500 mt-1">Giải đáp tức thì các câu hỏi về quy trình phỏng vấn, chế độ phúc lợi, văn hóa làm việc và cách chuẩn bị tốt nhất.</p>
+      </div>
+
+      <div class="bg-white border border-slate-100 rounded-3xl shadow-sm overflow-hidden flex flex-col min-h-[500px]">
+        <!-- Chat history area -->
+        <div id="chat-messages" class="flex-1 p-6 overflow-y-auto space-y-4 max-h-[360px]">
+          <div class="chat-bubble-bot p-4 max-w-[80%] text-sm">
+            <p>Xin chào Minh! 👋 Mình là Trợ lý AI thông minh của đội ngũ nhân sự Cốc Cốc. Mình có thể giúp bạn giải đáp bất kỳ thắc mắc nào về quy trình phỏng vấn, chế độ phúc lợi, văn hoá công ty hay thậm chí gợi ý chuẩn bị kỹ thuật. Hãy hỏi mình bất cứ điều gì nhé!</p>
+          </div>
+        </div>
+
+        <!-- Chat suggestions chips -->
+        <div class="px-6 py-3 border-t border-slate-50 bg-slate-50/50 flex flex-wrap gap-2">
+          <button class="chat-suggestion-chip px-3 py-1.5 bg-white border border-slate-100 hover:border-green-500 rounded-full text-xs font-semibold text-slate-600 transition-colors">
+            Quy trình tuyển dụng thế nào?
+          </button>
+          <button class="chat-suggestion-chip px-3 py-1.5 bg-white border border-slate-100 hover:border-green-500 rounded-full text-xs font-semibold text-slate-600 transition-colors">
+            Cốc Cốc có phúc lợi gì?
+          </button>
+          <button class="chat-suggestion-chip px-3 py-1.5 bg-white border border-slate-100 hover:border-green-500 rounded-full text-xs font-semibold text-slate-600 transition-colors">
+            Chế độ làm việc Hybrid thế nào?
+          </button>
+          <button class="chat-suggestion-chip px-3 py-1.5 bg-white border border-slate-100 hover:border-green-500 rounded-full text-xs font-semibold text-slate-600 transition-colors">
+            Cần chuẩn bị gì cho phỏng vấn AI?
+          </button>
+        </div>
+
+        <!-- Chat input form -->
+        <form id="chat-form" class="p-4 border-t border-slate-100 flex gap-2 bg-white">
+          <input type="text" id="chat-input" placeholder="Hỏi Cốc Cốc AI Assistant..." class="flex-1 px-4 py-3.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400 text-sm" autocomplete="off">
+          <button type="submit" class="px-5 py-3.5 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-colors flex items-center justify-center shadow-lg shadow-green-600/10">
+            <i data-lucide="send" style="width:18px;height:18px"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4.1. EMAIL INBOX VIEW -->
+    <section class="view" id="view-inbox">
+      <div class="mb-6">
+        <h2 class="text-2xl font-extrabold text-slate-900">Hộp Thư Ứng Viên</h2>
+        <p class="text-sm text-gray-500 mt-1">Nơi nhận và lưu giữ tất cả các thư mời kiểm tra, lịch phỏng vấn và Offer từ hệ thống nhân sự Cốc Cốc.</p>
+      </div>
+
+      <div class="bg-white border border-slate-100 rounded-3xl shadow-sm overflow-hidden flex flex-col md:flex-row min-h-[500px]">
+        <!-- List of emails (left panel) -->
+        <div class="w-full md:w-80 border-r border-slate-100 flex flex-col bg-slate-50/30">
+          <div class="p-4 border-b border-slate-100 bg-white flex justify-between items-center">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Danh sách thư</span>
+            <span class="text-[10px] text-gray-400">Đọc để nhận +10 pts</span>
+          </div>
+          <div id="email-list" class="flex-1 overflow-y-auto max-h-[440px]">
+            <!-- Dynamic Injection of email items -->
+          </div>
+        </div>
+
+        <!-- Selected email content (right panel) -->
+        <div id="email-body-pane" class="flex-1 p-6 md:p-8 bg-white overflow-y-auto max-h-[500px]">
+          <p class="text-sm text-slate-400 text-center py-24">Vui lòng chọn một email từ danh sách để xem chi tiết</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HR ANALYTICS VIEW -->
+    <section class="view" id="view-analytics">
+      <div class="mb-8">
+        <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-md">Chế độ HR / Nhà tuyển dụng</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Bảng Phân Tích Dữ Liệu Nhân Sự - HR Analytics</h2>
+        <p class="text-sm text-gray-500 mt-1">Đo lường hiệu suất phễu tuyển dụng, lượng hồ sơ nộp và đối khớp hồ sơ AI tự động trong quý.</p>
+      </div>
+
+      <!-- Quick Metrics widgets -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div class="bg-white border border-slate-100 p-5 rounded-2xl shadow-xs">
+          <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">Thời gian tuyển trung bình</p>
+          <p class="text-2xl font-black text-green-600 mt-1">12 ngày</p>
+          <p class="text-[10px] text-green-500 font-semibold mt-1">↓ Giảm 3 ngày so với quý trước</p>
+        </div>
+        <div class="bg-white border border-slate-100 p-5 rounded-2xl shadow-xs">
+          <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">Tỷ lệ đồng ý offer</p>
+          <p class="text-2xl font-black text-green-600 mt-1">89%</p>
+          <p class="text-[10px] text-green-500 font-semibold mt-1">↑ Tăng trưởng 4% xuất sắc</p>
+        </div>
+        <div class="bg-white border border-slate-100 p-5 rounded-2xl shadow-xs">
+          <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">Điểm số ứng viên trung bình</p>
+          <p class="text-2xl font-black text-green-600 mt-1">4.7 / 5.0</p>
+          <p class="text-[10px] text-slate-400 mt-1">Khảo sát trải nghiệm sau phỏng vấn</p>
+        </div>
+        <div class="bg-white border border-slate-100 p-5 rounded-2xl shadow-xs">
+          <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">Tỷ lệ rớt phễu (Drop-off)</p>
+          <p class="text-2xl font-black text-orange-600 mt-1">18%</p>
+          <p class="text-[10px] text-orange-500 font-semibold mt-1">↓ Giảm thiểu nhờ AI sàng lọc</p>
+        </div>
+      </div>
+
+      <!-- Charts row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        
+        <!-- Left: Funnel Conversion -->
+        <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs lg:col-span-2">
+          <h3 class="font-bold text-slate-800 text-sm mb-4">Phễu Chuyển Đổi Tuyển Dụng - Q2/2026</h3>
+          <div id="analytics-funnel-chart-container"></div>
+        </div>
+
+        <!-- Right: Source channels -->
+        <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+          <h3 class="font-bold text-slate-800 text-sm mb-4">Kênh Nguồn Ứng Viên</h3>
+          <div id="analytics-source-chart-container"></div>
+        </div>
+
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Monthly trend area chart -->
+        <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs lg:col-span-2">
+          <h3 class="font-bold text-slate-800 text-sm mb-4">Xu Hướng Nộp Hồ Sơ Theo Tháng</h3>
+          <div id="analytics-line-chart-container"></div>
+        </div>
+
+        <!-- AI Match Candidate List -->
+        <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+          <h3 class="font-bold text-slate-800 text-sm mb-4">AI Candidate Matcher</h3>
+          <p class="text-xs text-gray-400 mb-4">Ứng viên xếp hạng hàng đầu theo độ phù hợp CV của vị trí tuyển dụng AI Engineer hiện tại.</p>
+          
+          <div class="space-y-3">
+            <div onclick="openHRInsightsDrawer('Hồ Đức Minh', 'minh@gmail.com', 85, 'AI Engineer')" class="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 border border-transparent hover:border-green-350 rounded-xl transition-all cursor-pointer">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Hồ Đức Minh (Bạn)</p>
+                <p class="text-[10px] text-gray-500">AI Engineer Candidate</p>
+                <span class="text-[10px] font-black text-green-600 bg-green-50 px-2 py-0.5 rounded mt-1.5 inline-block">85% Match</span>
+              </div>
+              <button onclick="event.stopPropagation(); openEmailComposer('Hồ Đức Minh', 'minh@gmail.com')" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-[10px] font-bold transition-all shadow-xs flex items-center gap-1">
+                <i data-lucide="mail" style="width:12px;height:12px"></i> Gửi Mail
+              </button>
+            </div>
+            
+            <div onclick="openHRInsightsDrawer('Nguyễn Văn A', 'vana@gmail.com', 92, 'Frontend React Developer')" class="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 border border-transparent hover:border-green-350 rounded-xl transition-all cursor-pointer">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Nguyễn Văn A</p>
+                <p class="text-[10px] text-gray-500">Frontend React Developer</p>
+                <span class="text-[10px] font-black text-green-600 bg-green-50 px-2 py-0.5 rounded mt-1.5 inline-block">92% Match</span>
+              </div>
+              <button onclick="event.stopPropagation(); openEmailComposer('Nguyễn Văn A', 'vana@gmail.com')" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-[10px] font-bold transition-all shadow-xs flex items-center gap-1">
+                <i data-lucide="mail" style="width:12px;height:12px"></i> Gửi Mail
+              </button>
+            </div>
+            
+            <div onclick="openHRInsightsDrawer('Trần Thị B', 'thib@gmail.com', 87, 'Senior Data Engineer')" class="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 border border-transparent hover:border-green-350 rounded-xl transition-all cursor-pointer">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Trần Thị B</p>
+                <p class="text-[10px] text-gray-500">Senior Data Engineer</p>
+                <span class="text-[10px] font-black text-green-600 bg-green-50 px-2 py-0.5 rounded mt-1.5 inline-block">87% Match</span>
+              </div>
+              <button onclick="event.stopPropagation(); openEmailComposer('Trần Thị B', 'thib@gmail.com')" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-[10px] font-bold transition-all shadow-xs flex items-center gap-1">
+                <i data-lucide="mail" style="width:12px;height:12px"></i> Gửi Mail
+              </button>
+            </div>
+            
+            <div onclick="openHRInsightsDrawer('Lê Văn C', 'vanc@gmail.com', 74, 'Product Manager (Growth)')" class="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 border border-transparent hover:border-green-350 rounded-xl transition-all cursor-pointer">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Lê Văn C</p>
+                <p class="text-[10px] text-gray-500">Product Manager (Growth)</p>
+                <span class="text-[10px] font-black text-amber-600 bg-amber-50 px-2 py-0.5 rounded mt-1.5 inline-block">74% Match</span>
+              </div>
+              <button onclick="event.stopPropagation(); openEmailComposer('Lê Văn C', 'vanc@gmail.com')" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-[10px] font-bold transition-all shadow-xs flex items-center gap-1">
+                <i data-lucide="mail" style="width:12px;height:12px"></i> Gửi Mail
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Sheets Connection Settings -->
+      <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs mt-8">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4 pb-4 border-b border-slate-50">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center text-green-600">
+              <i data-lucide="database" style="width:20px;height:20px"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-800 text-sm">Đồng bộ Google Sheets API</h3>
+              <p class="text-xs text-gray-500 mt-0.5">Tự động đẩy thông tin ứng viên mới đăng ký sang bảng tính Google Sheet của bạn.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="sheet-sync-status" class="px-2.5 py-1 bg-amber-50 text-amber-700 text-[10px] font-bold rounded-full border border-amber-200 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span> Chưa kết nối
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Form URL configurations -->
+          <div class="lg:col-span-2 space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1">Google Apps Script Web App URL (Webhook)</label>
+              <div class="flex gap-2">
+                <input type="url" id="sheet-webhook-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 border border-slate-200 px-3.5 py-2.5 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-green-400 bg-slate-50 focus:bg-white transition-all">
+                <button onclick="saveSheetWebhook()" class="px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-green-600/10">Lưu cấu hình</button>
+              </div>
+            </div>
+            
+            <!-- Integration Logs table -->
+            <div>
+              <h4 class="text-xs font-bold text-slate-700 mb-2">Lịch sử đồng bộ gần đây</h4>
+              <div class="border border-slate-100 rounded-xl overflow-hidden max-h-[140px] overflow-y-auto bg-slate-50/50">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-slate-100 border-b border-slate-150 text-[10px] font-bold text-gray-400 uppercase">
+                      <th class="p-2.5">Thời gian</th>
+                      <th class="p-2.5">Ứng viên</th>
+                      <th class="p-2.5">Gmail</th>
+                      <th class="p-2.5">Số điện thoại</th>
+                      <th class="p-2.5">Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sheet-sync-logs">
+                    <tr>
+                      <td colspan="5" class="p-4 text-center text-slate-400 italic">Chưa có dữ liệu đồng bộ trong phiên này.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Documentation instructions -->
+          <div class="bg-slate-900 text-slate-300 p-5 rounded-2xl border border-white/5 flex flex-col justify-between">
+            <div>
+              <h4 class="text-xs font-bold text-white mb-2 flex items-center gap-1.5"><i data-lucide="help-circle" class="text-green-400" style="width:14px;height:14px"></i> Hướng dẫn kết nối 1 phút</h4>
+              <p class="text-[11px] leading-relaxed text-slate-400">1. Tạo 1 Google Sheet trống.<br>2. Chọn <b>Tiện ích mở rộng</b> → <b>Apps Script</b>.<br>3. Copy và paste đoạn mã Apps Script mẫu.<br>4. Click <b>Triển khai</b> → <b>Tải lên bản triển khai mới</b>. Chọn loại: <b>Ứng dụng web</b>, quyền truy cập: <b>Bất kỳ ai</b>.<br>5. Copy URL nhận được và dán vào ô cấu hình.</p>
+            </div>
+            <button onclick="showAppsScriptModal()" class="mt-4 w-full py-2 bg-slate-800 hover:bg-slate-700 text-white text-[10px] font-bold rounded-xl border border-white/10 transition-colors">Xem mã Apps Script mẫu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LIFE @ CỐC CỐC BRANDING -->
+    <section class="view" id="view-branding">
+      <div class="mb-8">
+        <h2 class="text-2xl font-extrabold text-slate-900">Life @ Cốc Cốc</h2>
+        <p class="text-sm text-gray-500 mt-1">Khám phá văn hóa làm việc sáng tạo, các perks đãi ngộ hấp dẫn và lắng nghe chia sẻ từ chính nhân viên.</p>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="rounded-3xl overflow-hidden mb-8 shadow-md relative h-64">
+        <img class="w-full h-full object-cover" loading="lazy" src="https://images.pexels.com/photos/7710129/pexels-photo-7710129.jpeg?auto=compress&cs=tinysrgb&w=1280" alt="Văn hóa làm việc trẻ trung năng động tại Cốc Cốc">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6 text-white">
+          <h3 class="text-lg font-bold">Môi trường làm việc Không Khoảng Cách</h3>
+          <p class="text-xs text-gray-200 mt-1">Nơi Gen Z và thế hệ công nghệ đi trước cùng chung tay xây dựng công cụ tìm kiếm phục vụ người Việt.</p>
+        </div>
+      </div>
+
+      <!-- Perks & Benefits grid -->
+      <div class="mb-10">
+        <h3 class="text-base font-bold text-gray-900 mb-5">Đãi ngộ & Phúc lợi của Cốc Cốc-ers</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white border border-slate-100 p-5 rounded-2xl shadow-xs">
+            <div class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-3">
+              <i data-lucide="clock" style="width:20px;height:20px"></i>
+            </div>
+            <h4 class="text-sm font-bold text-gray-800">Làm việc Hybrid</h4>
+            <p class="text-xs text-gray-500 mt-1">Linh hoạt đăng ký làm việc tại nhà, hỗ trợ cân bằng cuộc sống lý tưởng.</p>
+          </div>
+          <div class="bg-white border border-slate-100 p-5 rounded-2xl shadow-xs">
+            <div class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-3">
+              <i data-lucide="shield-check" style="width:20px;height:20px"></i>
+            </div>
+            <h4 class="text-sm font-bold text-gray-800">Sức khỏe Toàn Diện</h4>
+            <p class="text-xs text-gray-500 mt-1">Bảo hiểm sức khỏe tự nguyện PVI cao cấp, gói khám sức khỏe tổng quát hàng năm.</p>
+          </div>
+          <div class="bg-white border border-slate-100 p-5 rounded-2xl shadow-xs">
+            <div class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-3">
+              <i data-lucide="laptop" style="width:20px;height:20px"></i>
+            </div>
+            <h4 class="text-sm font-bold text-gray-800">Thiết bị hiện đại</h4>
+            <p class="text-xs text-gray-500 mt-1">Trang bị Macbook Pro/Dell XPS mới cứng tùy chọn theo công việc.</p>
+          </div>
+          <div class="bg-white border border-slate-100 p-5 rounded-2xl shadow-xs">
+            <div class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-3">
+              <i data-lucide="graduation-cap" style="width:20px;height:20px"></i>
+            </div>
+            <h4 class="text-sm font-bold text-gray-800">Ngân sách Học tập</h4>
+            <p class="text-xs text-gray-500 mt-1">Hỗ trợ chi phí học tập và các chứng chỉ kỹ thuật quốc tế hàng năm.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employee Stories -->
+      <div>
+        <h3 class="text-base font-bold text-gray-900 mb-5">Chia sẻ từ đồng đội tương lai</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <div class="bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-shadow">
+            <div class="h-40 overflow-hidden relative">
+              <img class="w-full h-full object-cover" src="https://images.pexels.com/photos/7988088/pexels-photo-7988088.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Đức Minh Senior AI Engineer">
+            </div>
+            <div class="p-5">
+              <h4 class="text-sm font-bold text-slate-800">Anh Đức Minh</h4>
+              <p class="text-[10px] text-green-600 font-semibold uppercase tracking-wider mt-0.5">Senior AI Engineer - 3 năm</p>
+              <p class="text-xs italic text-gray-600 mt-3 leading-relaxed">"Làm việc tại Cốc Cốc mang lại cho tôi những dữ liệu thực tế khổng lồ để phát triển các mô hình AI phục vụ hàng chục triệu người Việt mỗi ngày."</p>
+            </div>
+          </div>
+          
+          <div class="bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-shadow">
+            <div class="h-40 overflow-hidden relative">
+              <img class="w-full h-full object-cover" src="https://images.pexels.com/photos/8545964/pexels-photo-8545964.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Thùy Trang Marketing Lead">
+            </div>
+            <div class="p-5">
+              <h4 class="text-sm font-bold text-slate-800">Chị Thuỳ Trang</h4>
+              <p class="text-[10px] text-green-600 font-semibold uppercase tracking-wider mt-0.5">Marketing Lead - 2 năm</p>
+              <p class="text-xs italic text-gray-600 mt-3 leading-relaxed">"Môi trường lướt sóng ý tưởng sáng tạo cực kỳ cởi mở. Mọi người tôn trọng tính cá nhân của nhau và cùng hướng tới sản phẩm tốt nhất."</p>
+            </div>
+          </div>
+          
+          <div class="bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-shadow">
+            <div class="h-40 overflow-hidden relative">
+              <img class="w-full h-full object-cover" src="https://images.pexels.com/photos/7989086/pexels-photo-7989086.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Quang Huy Data Scientist">
+            </div>
+            <div class="p-5">
+              <h4 class="text-sm font-bold text-slate-800">Anh Quang Huy</h4>
+              <p class="text-[10px] text-green-600 font-semibold uppercase tracking-wider mt-0.5">Data Scientist - 1.5 năm</p>
+              <p class="text-xs italic text-gray-600 mt-3 leading-relaxed">"Không khí làm việc trẻ, tôn trọng tiếng nói chuyên môn và luôn được mentor trực tiếp bởi những kiến trúc sư AI nhiều năm kinh nghiệm."</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GAMIFICATION HUB -->
+    <section class="view" id="view-gamification">
+      <div class="mb-8">
+        <h2 class="text-2xl font-extrabold text-slate-900">Gamification Hub & Leaderboard</h2>
+        <p class="text-sm text-gray-500 mt-1">Tham gia các hoạt động ứng tuyển tích cực để tích điểm, thăng hạng và đổi các huy hiệu chuyên môn đỉnh cao.</p>
+      </div>
+
+      <!-- Point overview -->
+      <div class="bg-white border border-slate-100 rounded-3xl p-6 mb-8 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <h3 class="font-bold text-slate-800 text-base">Hành trình tích điểm của bạn</h3>
+          <p class="text-xs text-gray-500 mt-1">Trả lời đúng Quiz hoặc hoàn thành bài test code trên Dashboard để nâng thứ hạng trên Bảng xếp hạng tuần.</p>
+        </div>
+        <button onclick="startGamificationQuiz()" class="px-6 py-3.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-black shadow-lg shadow-green-600/10 flex items-center gap-2 transition-all">
+          <i data-lucide="help-circle" style="width:16px;height:16px"></i> Làm Quiz Cốc Cốc (+200 pts)
+        </button>
+      </div>
+
+      <!-- Badges grid list -->
+      <div class="mb-8">
+        <h3 class="font-bold text-slate-800 text-sm mb-4">Các Huy Hiệu Đã Đạt Được</h3>
+        <div id="badge-container" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <!-- Dynamic injection of badge cards -->
+        </div>
+      </div>
+
+      <!-- Leaderboard list -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left: weekly leaderboard list -->
+        <div class="lg:col-span-2 bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+          <div class="flex justify-between items-center mb-5">
+            <h3 class="font-bold text-slate-800 text-sm">Bảng xếp hạng ứng tuyển tuần này</h3>
+            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-2.5 py-1 rounded">Cập nhật: Mới nhất</span>
+          </div>
+          
+          <div id="leaderboard-list" class="space-y-3">
+            <!-- Dynamic injection -->
+          </div>
+        </div>
+
+        <!-- Right: Milestones requirements -->
+        <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xs">
+          <h3 class="font-bold text-slate-800 text-sm mb-5">Hành trình cột mốc tuyển dụng</h3>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold text-xs mt-0.5">✓</span>
+              <div>
+                <p class="text-xs font-bold text-slate-800">Tạo tài khoản & Đăng nhập</p>
+                <p class="text-[10px] text-gray-400 mt-0.5">Mở khóa huy hiệu 'First Apply'</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold text-xs mt-0.5">✓</span>
+              <div>
+                <p class="text-xs font-bold text-slate-800">Nộp và phân tích CV tự động</p>
+                <p class="text-[10px] text-gray-400 mt-0.5">Tích lũy +50 điểm hồ sơ</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xs mt-0.5">3</span>
+              <div>
+                <p class="text-xs font-bold text-slate-700">Mở khóa thử thách Coding Challenge</p>
+                <p class="text-[10px] text-gray-400 mt-0.5">Huy hiệu 'Code Master'</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xs mt-0.5">4</span>
+              <div>
+                <p class="text-xs font-bold text-slate-700">Tham gia Phỏng vấn Video online</p>
+                <p class="text-[10px] text-gray-400 mt-0.5">Mở cuộc gọi phỏng vấn với HR Lead</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xs mt-0.5">5</span>
+              <div>
+                <p class="text-xs font-bold text-slate-700">Nhận đề xuất Offer tuyển dụng</p>
+                <p class="text-[10px] text-gray-400 mt-0.5">Cột mốc hoàn thành cuối cùng 🎉</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  <!-- HR Insights Drawer (Simulated sliding drawer for HR) -->
+  <div id="hr-insights-drawer" class="fixed inset-0 z-[100] flex justify-end drawer-backdrop bg-black/40 backdrop-blur-sm">
+    <div class="w-full max-w-xl bg-white h-full flex flex-col shadow-2xl drawer-content relative">
+      <button onclick="closeHRInsightsDrawer()" class="absolute top-5 left-5 p-2 bg-gray-50 hover:bg-gray-100 rounded-full transition-colors text-gray-500">
+        <i data-lucide="x" style="width:20px;height:20px"></i>
+      </button>
+      <div class="p-8 border-b border-gray-100 mt-12">
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="px-2.5 py-1 bg-green-50 text-green-700 text-xs font-bold rounded-md" id="hr-drawer-stage">Ứng viên Vòng 5</span>
+            <h2 class="text-2xl font-bold text-gray-900 mt-3" id="hr-drawer-name">Hồ Đức Minh</h2>
+            <p class="text-xs text-gray-500 mt-1" id="hr-drawer-email">minh@gmail.com</p>
+          </div>
+          <div class="text-right">
+            <span class="px-3 py-1.5 bg-green-100 text-green-800 text-xs font-black rounded-full" id="hr-drawer-match-score">85% Match</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex-1 overflow-y-auto p-8 space-y-6">
+        <!-- Recruitment statistics summary -->
+        <div class="bg-slate-50 rounded-2xl p-4 grid grid-cols-3 gap-4 text-center">
+          <div>
+            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Test Code</p>
+            <p class="text-xs font-bold text-slate-800 mt-1" id="hr-drawer-code-status">Đạt (100%)</p>
+          </div>
+          <div>
+            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Phỏng vấn Video</p>
+            <p class="text-xs font-bold text-slate-800 mt-1" id="hr-drawer-interview-status">Xuất sắc</p>
+          </div>
+          <div>
+            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Điểm tích lũy</p>
+            <p class="text-xs font-bold text-green-600 mt-1" id="hr-drawer-points">240 pts</p>
+          </div>
+        </div>
+
+        <!-- AI Integration Early Predictor Report -->
+        <div id="hr-drawer-integration-report" class="space-y-6">
+          <div class="border-t border-gray-100 pt-4">
+            <h3 class="font-bold text-gray-900 mb-3 flex items-center gap-1.5">
+              <i data-lucide="cpu" class="text-green-600" style="width:18px;height:18px"></i> Dự báo mức độ hòa nhập sớm (AI Predictor)
+            </h3>
+            <div class="p-6 bg-slate-900 text-slate-350 rounded-3xl text-center italic text-xs leading-relaxed border border-white/5">
+              Chưa có báo cáo dự báo hòa nhập. Báo cáo này sẽ được tự động kích hoạt ngay khi ứng viên nhấp "Accept Offer" để bắt đầu thủ tục Onboarding.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="p-6 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
+        <button onclick="triggerHRComposerFromDrawer()" class="px-5 py-3 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl transition-all shadow-md flex items-center gap-1.5">
+          <i data-lucide="mail" style="width:14px;height:14px"></i> Gửi Mail Trao Đổi
+        </button>
+        <button onclick="closeHRInsightsDrawer()" class="px-4 py-3 border border-gray-200 bg-white hover:bg-gray-50 rounded-xl text-xs font-semibold text-gray-550 transition-all">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HR Data Form Modal for Rookie -->
+  <div id="hr-data-modal" class="fixed inset-0 z-[125] flex items-center justify-center bg-black/40 backdrop-blur-xs hidden">
+    <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl border border-gray-100 mx-4">
+      <h3 class="text-base font-bold text-gray-900 mb-2">Thông tin nhân sự hội nhập</h3>
+      <p class="text-xs text-gray-500 mb-4 font-medium">Vui lòng hoàn tất thông tin sau để HR Cốc Cốc chuẩn bị hợp đồng lao động và quà tặng chào mừng.</p>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Số tài khoản ngân hàng (Techcombank/Văn phòng)</label>
+          <input type="text" id="rookie-bank-acc" placeholder="Ví dụ: 1903xxx Techcombank - Chi nhánh HN" class="w-full bg-slate-50 border border-slate-200 focus:border-green-500 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none transition-colors" required>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Kích cỡ áo thun đồng phục</label>
+          <select id="rookie-shirt-size" class="w-full bg-slate-50 border border-slate-200 focus:border-green-500 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none transition-colors">
+            <option value="S">Size S (Nam/Nữ)</option>
+            <option value="M" selected>Size M</option>
+            <option value="L">Size L</option>
+            <option value="XL">Size XL</option>
+            <option value="XXL">Size XXL</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Người liên hệ khẩn cấp (SĐT & Mối quan hệ)</label>
+          <input type="text" id="rookie-emergency" placeholder="Ví dụ: 0912xxxxxx (Mẹ / Anh trai)" class="w-full bg-slate-50 border border-slate-200 focus:border-green-500 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none transition-colors" required>
+        </div>
+      </div>
+      <div class="flex gap-3 mt-6">
+        <button onclick="closeHRDataForm()" class="flex-1 py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50 text-xs font-semibold text-gray-500 transition-colors">Hủy</button>
+        <button onclick="submitHRDataForm()" class="flex-1 py-2.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-green-600/10">Lưu thông tin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rookie Culture Quiz Modal -->
+  <div id="rookie-quiz-modal" class="fixed inset-0 z-[125] flex items-center justify-center bg-black/40 backdrop-blur-xs hidden">
+    <!-- Will be populated by JS -->
+  </div>
+
+  </main>
+  </div>
+
+  <!-- Mobile Sidebar Overlay Toggle Script -->
+  <script>
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebar-nav');
+      if (sidebar.classList.contains('-translate-x-full')) {
+        sidebar.classList.remove('-translate-x-full');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+      }
+    }
+  </script>
+
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
